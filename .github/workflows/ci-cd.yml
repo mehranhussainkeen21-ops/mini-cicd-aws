@@ -1,4 +1,3 @@
-```yaml
 name: Mini CI/CD Pipeline
 
 on:
@@ -67,4 +66,3 @@ jobs:
           sudo docker pull ${{ secrets.DOCKERHUB_USERNAME }}/mini-cicd-aws:latest
           sudo docker rm -f mini-cicd-app || true
           sudo docker run -d --restart unless-stopped --name mini-cicd-app -p 80:5000 ${{ secrets.DOCKERHUB_USERNAME }}/mini-cicd-aws:latest
-```
