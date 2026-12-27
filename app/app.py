@@ -6,7 +6,7 @@ app = Flask(__name__)
 def home():
     return """
     <h1>Welcome to AWS CI/CD Project!</h1>
-    <p>Automated deployment is coming soon.</p>
+    <p>Version 2 - Automatically deployed using GitHub Actions!</p>
     """
 
 if __name__ == "__main__":
