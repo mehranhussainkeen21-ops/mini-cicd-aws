@@ -1,0 +1,12 @@
+name: Runner Availability Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  runner-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check runner
+        run: echo "GitHub hosted runner is working!"
