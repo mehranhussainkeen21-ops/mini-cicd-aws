@@ -1,12 +1,16 @@
+
 name: Mini CI/CD Pipeline
 
 on:
   push:
     branches:
       - main
+      - develop
+      - 'feature/**'
   pull_request:
     branches:
       - main
+      - develop
 
 jobs:
   # Job 1: Test the Flask application
@@ -31,7 +35,7 @@ jobs:
   # Job 2: Build and push Docker image
   build-and-push:
     needs: test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
 
     steps:
@@ -52,7 +56,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/mini-cicd-aws:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/mini-cicd-aws:${{ github.ref_name == 'main' && 'latest' || 'develop' }}
 
   # Job 3: Deploy application to AWS EC2
   deploy:
